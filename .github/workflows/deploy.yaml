@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-    URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
+      URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
 
     steps:
       - name: Checkout repository
