@@ -31,7 +31,7 @@
  * to make sure none return a 404 error. These are markdown pages.
  * 
  * Usage:
- *  node url-checker.js -t <timeout> -p <path>
+ *  node url-checker.js -t <timeout> -d <path>
  * 
  * Options:
  *  -t, --timeout <timeout>  The timeout in seconds for each request. Default is 5000.
@@ -51,7 +51,7 @@ parser.add_argument('-t', '--timeout', { help: 'The timeout in seconds for each 
 parser.add_argument('-d', '--directory', { help: 'The path to the posts directory' });
 const args = parser.parse_args();
 const timeoutSeconds = args.timeout * 1000 || 5000;
-const postsDir = args.dir || __dirname + '/../src/posts';
+const postsDir = args.directory || __dirname + '/../src/posts';
 
 // Recusively get all the markdown files (.md) only in the posts directory
 const walkSync = (dir, filelist = []) => {
