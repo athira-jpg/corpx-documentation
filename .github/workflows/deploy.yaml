@@ -34,6 +34,9 @@ jobs:
     name: Test and Lint
     runs-on: ubuntu-latest
 
+    env:
+    URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -58,8 +61,6 @@ jobs:
         run: npm run lint:all
 
       - name: Check URLs
-        env:
-          URL_CHECKER_TIMEOUT: ${{ vars.URL_CHECKER_TIMEOUT || '10' }}
         run: |
           node script/url-checker.js \
             -t "$URL_CHECKER_TIMEOUT" \
@@ -129,6 +130,12 @@ jobs:
       issues: write
 
     steps:
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: _site
+      
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
@@ -139,6 +146,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEPLOYMENT_STATUS: ${{ steps.deployment.outcome }}
           DEPLOYMENT_URL: ${{ steps.deployment.outputs.page_url }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           STATUS="failed"
 
@@ -147,7 +155,7 @@ jobs:
           fi
 
           DATE=$(date +'%Y-%m-%d')
-          URL="${DEPLOYMENT_URL:-Unavailable}"
+          URL="${DEPLOYMENT_URL:-$PAGES_URL}"
 
           gh issue create \
             --repo "$GITHUB_REPOSITORY" \
